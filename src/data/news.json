@@ -1,0 +1,36 @@
+[
+  {
+    "id": "winter-season",
+    "title": "Winter season drops are here",
+    "summary": "What is on sale in the shop now, and what to check before you buy.",
+    "body": [
+      "Winter evenings are long, and a new season is a good reason to look at your gear. Several headsets, mice and keyboards in the shop now cost less than their list price.",
+      "Start with the part that bothers you most. If your team cannot hear you well, look at a headset with microphone noise cancelling. If your mouse hand has no room, a compact keyboard helps more than a new mouse.",
+      "Then check the connection. Most gear in the shop uses USB, but some headsets need a 3.5 mm jack on your computer or controller."
+    ],
+    "products": ["dk-14172063", "dk-10791132", "dk-15279291", "dk-6951459"]
+  },
+  {
+    "id": "budget-setup",
+    "title": "A full setup under 10 million Toman",
+    "summary": "A headset, mouse, keyboard and controller without overspending.",
+    "body": [
+      "You do not have to buy the most expensive gear to start. These four products together cost less than 10 million Toman at the prices in this shop.",
+      "The Onikuma K19 covers sound and voice chat. The Limeide S1 is a simple mouse. The Hiska KEG400 is a full keyboard with a number pad, so it also works for school or the office. The Macher MR-57 adds a controller for sports and racing games.",
+      "If you can spend more later, change the mouse first. A mouse with more buttons and more than one speed level is an upgrade you notice in every game."
+    ],
+    "products": ["dk-14172063", "dk-15279291", "dk-10791132", "dk-3185993"]
+  },
+  {
+    "id": "read-the-specs",
+    "title": "How to read the specs",
+    "summary": "Drivers, switches and DPI in simple words.",
+    "body": [
+      "Product pages are full of short technical words. You only need a few of them to choose well.",
+      "For headsets, look at the connection and the kind of noise cancelling. ENC cleans your voice for your teammates. ANC makes the room around you quieter for you.",
+      "For keyboards, the switch decides how typing feels. Red switches are smooth, brown switches have a small bump, and membrane keys are soft.",
+      "For mice, look at the number of buttons, the weight and the speed levels (DPI). On every product page you can tap the small i next to a spec to read what it means."
+    ],
+    "products": ["dk-12230336", "dk-17247901", "dk-11501382"]
+  }
+]
