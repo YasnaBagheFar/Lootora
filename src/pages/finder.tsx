@@ -8,51 +8,61 @@ import { Button } from "@/components/ui/button"
 import { FieldLegend, FieldSet } from "@/components/ui/field"
 import { RadioGroup } from "@/components/ui/radio-group"
 import { fmt, t } from "@/lib/i18n"
-import { CATEGORIES, pickGear, type Category, type Priority } from "@/lib/shop"
+import {
+  budgetsFor,
+  CATEGORIES,
+  pickGear,
+  type Category,
+  type Priority,
+} from "@/lib/shop"
 import { setCompare } from "@/lib/store"
 
 const ANY_PRICE = "any"
 
-const QUESTIONS = [
-  {
-    title: t.finder.q1,
-    options: [
-      ...CATEGORIES.map((id) => [id, t.categoryOne[id]]),
-      ["any", t.finder.any],
-    ],
-  },
-  {
-    title: t.finder.q2,
-    options: [
-      ["2000000", t.finder.budget2],
-      ["5000000", t.finder.budget5],
-      ["10000000", t.finder.budget10],
-      [ANY_PRICE, t.finder.budgetAny],
-    ],
-  },
-  {
-    title: t.finder.q3,
-    options: [
-      ["price", t.finder.price],
-      ["rating", t.finder.rating],
-      ["light", t.finder.light],
-      ["wireless", t.finder.wireless],
-    ],
-  },
-]
+const PRIORITIES: Priority[] = ["price", "rating", "light", "wireless"]
+
+/** The questions depend on the first answer: a laptop costs more than a mouse. */
+function questionsFor(category: Category | "any") {
+  return [
+    {
+      title: t.finder.q1,
+      options: [
+        ...CATEGORIES.map((id) => [id, t.categoryOne[id]]),
+        ["any", t.finder.any],
+      ],
+    },
+    {
+      title: t.finder.q2,
+      options: [
+        ...budgetsFor(category).map((n) => [
+          String(n * 1_000_000),
+          fmt(t.finder.budget, { n }),
+        ]),
+        [ANY_PRICE, t.finder.budgetAny],
+      ],
+    },
+    {
+      title: t.finder.q3,
+      options: PRIORITIES.filter(
+        (id) => pickGear(category, Infinity, id).length
+      ).map((id) => [id, t.finder[id]]),
+    },
+  ]
+}
 
 export function FinderPage() {
   const navigate = useNavigate()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState(["", "", ""])
+  const questions = questionsFor((answers[0] || "any") as Category | "any")
 
   function restart() {
     setStep(0)
     setAnswers(["", "", ""])
   }
 
-  if (step < QUESTIONS.length) {
-    const question = QUESTIONS[step]
+  if (step < questions.length) {
+    const question = questions[step]
     return (
       <Page title={t.finder.title} narrow>
         <form
@@ -72,9 +82,10 @@ export function FinderPage() {
               aria-label={question.title}
               value={answers[step]}
               onValueChange={(value) =>
+                // Later answers may not fit a new first answer.
                 setAnswers(
                   answers.map((old, index) =>
-                    index === step ? String(value) : old
+                    index === step ? String(value) : step === 0 ? "" : old
                   )
                 )
               }

@@ -1,4 +1,10 @@
-import { GitCompareArrowsIcon, ShoppingCartIcon, XIcon } from "lucide-react"
+import { useState } from "react"
+import {
+  GitCompareArrowsIcon,
+  SearchIcon,
+  ShoppingCartIcon,
+  XIcon,
+} from "lucide-react"
 import { Link } from "react-router"
 
 import { Nothing, Page } from "@/components/app/parts"
@@ -12,10 +18,10 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import {
-  NativeSelect,
-  NativeSelectOptGroup,
-  NativeSelectOption,
-} from "@/components/ui/native-select"
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import {
   Table,
   TableBody,
@@ -24,42 +30,78 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { fmt, t } from "@/lib/i18n"
+import { fmt, t, toman } from "@/lib/i18n"
 import {
-  CATEGORIES,
   findProducts,
   MAX_COMPARE,
   PRODUCTS,
+  searchProducts,
   SPEC_KEYS,
 } from "@/lib/shop"
 import { setCompare, toggleCompare, useStore } from "@/lib/store"
 
 function AddProduct({ ids }: { ids: string[] }) {
+  const [query, setQuery] = useState("")
+  const category = findProducts(ids)[0]?.category
+  // Products of the kind you already compare come first.
+  const matches = query.trim()
+    ? searchProducts(PRODUCTS, query)
+        .filter((product) => !ids.includes(product.id))
+        .sort(
+          (a, b) =>
+            Number(b.category === category) - Number(a.category === category)
+        )
+        .slice(0, 6)
+    : []
+
   return (
-    <Field className="max-w-sm">
+    <Field className="max-w-md">
       <FieldLabel htmlFor="add">{t.compare.addLabel}</FieldLabel>
-      <NativeSelect
-        id="add"
-        className="w-full"
-        value=""
-        onChange={(event) => toggleCompare(event.target.value)}
-      >
-        <NativeSelectOption value="" disabled>
-          {t.compare.choose}
-        </NativeSelectOption>
-        {CATEGORIES.map((category) => (
-          <NativeSelectOptGroup key={category} label={t.categories[category]}>
-            {PRODUCTS.filter(
-              (product) =>
-                product.category === category && !ids.includes(product.id)
-            ).map((product) => (
-              <NativeSelectOption key={product.id} value={product.id}>
-                {product.name}
-              </NativeSelectOption>
+      <InputGroup className="h-11">
+        <InputGroupAddon>
+          <SearchIcon />
+        </InputGroupAddon>
+        <InputGroupInput
+          id="add"
+          type="search"
+          autoComplete="off"
+          value={query}
+          placeholder={t.compare.search}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </InputGroup>
+      <div aria-live="polite">
+        {matches.length > 0 && (
+          <ul className="flex flex-col gap-1 rounded-xl border bg-card p-1">
+            {matches.map((product) => (
+              <li key={product.id}>
+                <Button
+                  variant="ghost"
+                  className="h-auto min-h-11 w-full justify-start gap-3 py-1.5 text-left whitespace-normal"
+                  onClick={() => {
+                    toggleCompare(product.id)
+                    setQuery("")
+                  }}
+                >
+                  <ProductPhoto
+                    product={product}
+                    className="size-11 shrink-0 rounded-md p-0.5"
+                  />
+                  <span className="flex min-w-0 flex-col">
+                    <span className="wrap-anywhere">{product.name}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {t.categoryOne[product.category]}, {toman(product.price)}
+                    </span>
+                  </span>
+                </Button>
+              </li>
             ))}
-          </NativeSelectOptGroup>
-        ))}
-      </NativeSelect>
+          </ul>
+        )}
+        {query.trim() && !matches.length && (
+          <p className="text-sm text-muted-foreground">{t.compare.noMatch}</p>
+        )}
+      </div>
     </Field>
   )
 }
@@ -70,7 +112,7 @@ export function ComparePage() {
   const products = findProducts(compare)
   const several = products.length > 1
   const lowest = Math.min(...products.map((product) => product.price))
-  const best = Math.max(...products.map((product) => product.rating.score))
+  const best = Math.max(...products.map((product) => product.rating?.score ?? 0))
   const rowHead =
     "sticky left-0 z-10 w-28 bg-card align-top whitespace-normal text-muted-foreground"
   const cell = "min-w-36 align-top whitespace-normal"
@@ -153,8 +195,14 @@ export function ComparePage() {
                 </TableHead>
                 {products.map((product) => (
                   <TableCell key={product.id} className={cell}>
-                    <Rating product={product} />
-                    {several && product.rating.score === best && (
+                    {product.rating ? (
+                      <Rating product={product} />
+                    ) : (
+                      <span className="text-muted-foreground">
+                        {t.compare.none}
+                      </span>
+                    )}
+                    {several && product.rating?.score === best && (
                       <Badge className="mt-1">{t.compare.bestRating}</Badge>
                     )}
                   </TableCell>

@@ -1,0 +1,347 @@
+[
+  {
+    "id": "dk-12230336",
+    "name": "Onikuma X25 RGB",
+    "brand": "Onikuma",
+    "category": "headset",
+    "price": 4384700,
+    "listPrice": 5158400,
+    "image": "becd1fd10769a4d16f9e14d368f7e5e871ad5034_1745825000.jpg",
+    "rating": {
+      "score": 4.5,
+      "count": 1346
+    },
+    "wireless": false,
+    "weight": 570,
+    "isNew": true,
+    "summary": "Wired over-ear headset with 50 mm drivers and a microphone that filters background noise.",
+    "specs": {
+      "connection": "Wired, 3.5 mm jack",
+      "driver": "50 mm",
+      "noise": "Microphone (ENC)",
+      "impedance": "32 Ω",
+      "sensitivity": "114 dB",
+      "controls": "Volume and microphone mute",
+      "inBox": "Manual, 2-in-1 audio adapter",
+      "weight": "570 g"
+    }
+  },
+  {
+    "id": "dk-7388800",
+    "name": "TSCO GH 5157",
+    "brand": "TSCO",
+    "category": "headset",
+    "price": 11597300,
+    "image": "0d8a0e6a92dff3b9db4de30931d444d61e174136_1640544812.jpg",
+    "rating": {
+      "score": 4.4,
+      "count": 210
+    },
+    "wireless": false,
+    "isNew": true,
+    "summary": "Wired USB headset with 50 mm drivers. It comes with its own stand.",
+    "specs": {
+      "connection": "Wired, USB",
+      "driver": "50 mm",
+      "frequency": "15–20,000 Hz",
+      "resistance": "Moisture and sweat",
+      "inBox": "Headset stand, key ring"
+    }
+  },
+  {
+    "id": "dk-9425249",
+    "name": "Fater MCR-9000B",
+    "brand": "Fater",
+    "category": "mouse",
+    "price": 5000000,
+    "listPrice": 6000000,
+    "image": "3de8050f7719489b0250be18182a81cd83ce23e0_1755787950.jpg",
+    "rating": {
+      "score": 4.4,
+      "count": 120
+    },
+    "wireless": false,
+    "weight": 138,
+    "isNew": true,
+    "summary": "Wired mouse with ten buttons, for people who like many shortcuts under one hand.",
+    "specs": {
+      "connection": "Wired, USB",
+      "buttons": "10",
+      "size": "132 × 76 × 42 mm",
+      "weight": "138 g"
+    }
+  },
+  {
+    "id": "dk-6951459",
+    "name": "Redragon K617 Fizz",
+    "brand": "Redragon",
+    "category": "keyboard",
+    "price": 11628000,
+    "listPrice": 13000000,
+    "image": "45ef65b7feb5e3ceac85acfeb147a5126f732057_1786296560.jpg",
+    "rating": {
+      "score": 4.7,
+      "count": 2075
+    },
+    "wireless": false,
+    "weight": 430,
+    "isNew": true,
+    "summary": "Small mechanical keyboard with red switches. It leaves a lot of room for the mouse.",
+    "specs": {
+      "connection": "Wired, USB",
+      "switch": "Mechanical, red",
+      "layout": "Compact, no number pad",
+      "lighting": "RGB",
+      "size": "292 × 99 × 35 mm",
+      "material": "ABS plastic",
+      "weight": "430 g"
+    }
+  },
+  {
+    "id": "dk-2376669",
+    "name": "TSCO TG 135W",
+    "brand": "TSCO",
+    "category": "controller",
+    "price": 9708600,
+    "image": "f2c65a2dbccd728cbc2fb280ce6536c20480e2c3_1655893828.jpg",
+    "rating": {
+      "score": 4.2,
+      "count": 2489
+    },
+    "wireless": true,
+    "isNew": true,
+    "summary": "Wireless controller that connects with a USB dongle and vibrates while you play.",
+    "specs": {
+      "connection": "Wireless, USB dongle",
+      "vibration": "Yes"
+    }
+  },
+  {
+    "id": "dk-14172063",
+    "name": "Onikuma K19 Professional",
+    "brand": "Onikuma",
+    "category": "headset",
+    "price": 3555500,
+    "listPrice": 4182900,
+    "image": "d9db3e1a6bb21783e614d05d086734d7d032265e_1786533656.jpg",
+    "rating": {
+      "score": 4.3,
+      "count": 771
+    },
+    "wireless": false,
+    "summary": "Wired over-ear headset with noise cancelling and RGB lights, at a lower price.",
+    "specs": {
+      "connection": "Wired, 3.5 mm jack and USB",
+      "driver": "40 mm",
+      "noise": "Active (ANC)",
+      "sensitivity": "118 dB",
+      "lighting": "RGB",
+      "inBox": "Manual"
+    }
+  },
+  {
+    "id": "dk-8309980",
+    "name": "Cosfire AM01 RGB",
+    "brand": "Cosfire",
+    "category": "headset",
+    "price": 4880000,
+    "image": "7aeb4967512133b130c057fe0a027f60582cc766_1650271092.jpg",
+    "rating": {
+      "score": 4.3,
+      "count": 123
+    },
+    "wireless": false,
+    "summary": "Wired over-ear headset with RGB lights and a splitter cable in the box.",
+    "specs": {
+      "connection": "Wired, 3.5 mm jack",
+      "lighting": "RGB",
+      "inBox": "Audio splitter cable"
+    }
+  },
+  {
+    "id": "dk-15279291",
+    "name": "Limeide S1-RGB",
+    "brand": "Limeide",
+    "category": "mouse",
+    "price": 998000,
+    "listPrice": 1500000,
+    "image": "acaa63e405523f5873a0abf097a2255fd9ef4299_1786388209.jpg",
+    "rating": {
+      "score": 4.2,
+      "count": 243
+    },
+    "wireless": false,
+    "weight": 202,
+    "summary": "Simple wired mouse with three buttons and RGB lights. The cheapest mouse in the shop.",
+    "specs": {
+      "connection": "Wired, USB",
+      "buttons": "3",
+      "lighting": "RGB",
+      "surfaces": "Cloth",
+      "weight": "202 g"
+    }
+  },
+  {
+    "id": "dk-11490965",
+    "name": "TSCO GM 2030",
+    "brand": "TSCO",
+    "category": "mouse",
+    "price": 3250000,
+    "listPrice": 3782900,
+    "image": "21c17367b711116c10fac8ad47d04e7282bdc7ee_1786388731.jpg",
+    "rating": {
+      "score": 4.3,
+      "count": 444
+    },
+    "wireless": false,
+    "weight": 147,
+    "summary": "Wired gaming mouse with eight buttons and a wide body.",
+    "specs": {
+      "connection": "Wired, USB",
+      "buttons": "8",
+      "size": "129 × 87 × 40 mm",
+      "weight": "147 g"
+    }
+  },
+  {
+    "id": "dk-11501382",
+    "name": "Hiska HX-MOG310",
+    "brand": "Hiska",
+    "category": "mouse",
+    "price": 3399000,
+    "image": "58cc3b06cb66654963a78e1bb8dd88371310f2a2_1786388731.jpg",
+    "rating": {
+      "score": 4.5,
+      "count": 2711
+    },
+    "wireless": false,
+    "weight": 127,
+    "summary": "Wired gaming mouse with an optical sensor and three speed levels. It works on most tables.",
+    "specs": {
+      "connection": "Wired, USB",
+      "buttons": "7",
+      "sensor": "Optical",
+      "switch": "Optical",
+      "dpi": "3",
+      "lighting": "RGB",
+      "surfaces": "Cloth, wood, plastic, metal",
+      "size": "130 × 88 × 40 mm",
+      "weight": "127 g"
+    }
+  },
+  {
+    "id": "dk-11098940",
+    "name": "Redragon K552 Kumara",
+    "brand": "Redragon",
+    "category": "keyboard",
+    "price": 11044600,
+    "image": "cb2d140311cc3163d60f640b486950985205dc99_1786296566.jpg",
+    "rating": {
+      "score": 4.7,
+      "count": 723
+    },
+    "wireless": false,
+    "weight": 880,
+    "summary": "Mechanical keyboard with red switches and arrow keys, but no number pad.",
+    "specs": {
+      "connection": "Wired, USB",
+      "switch": "Mechanical, red",
+      "layout": "Tenkeyless",
+      "antiGhosting": "Yes",
+      "lighting": "RGB",
+      "size": "354 × 123 × 37 mm",
+      "weight": "880 g"
+    }
+  },
+  {
+    "id": "dk-17247901",
+    "name": "Onikuma G55 RGB",
+    "brand": "Onikuma",
+    "category": "keyboard",
+    "price": 6710000,
+    "image": "cacfdf5cf708b8f67ca2464bfe8bb73d00b5153b_1786296582.jpg",
+    "rating": {
+      "score": 4.6,
+      "count": 405
+    },
+    "wireless": false,
+    "weight": 380,
+    "summary": "Small mechanical keyboard with brown switches and a USB-C cable. The lightest keyboard in the shop.",
+    "specs": {
+      "connection": "Wired, USB-C",
+      "switch": "Mechanical, brown",
+      "layout": "Compact, no number pad",
+      "lighting": "RGB",
+      "size": "290 × 101 × 40 mm",
+      "material": "ABS plastic",
+      "weight": "380 g"
+    }
+  },
+  {
+    "id": "dk-10791132",
+    "name": "Hiska HX-KEG400 RGB",
+    "brand": "Hiska",
+    "category": "keyboard",
+    "price": 4399000,
+    "listPrice": 6199000,
+    "image": "978dbba1c75dc964a628924795a911db318730b8_1754237526.jpg",
+    "rating": {
+      "score": 4.5,
+      "count": 783
+    },
+    "wireless": false,
+    "weight": 700,
+    "summary": "Full-size keyboard with a number pad and soft membrane keys.",
+    "specs": {
+      "connection": "Wired, USB",
+      "switch": "Membrane",
+      "layout": "Full size",
+      "lighting": "RGB",
+      "size": "482 × 215 × 38 mm",
+      "material": "ABS plastic",
+      "weight": "700 g"
+    }
+  },
+  {
+    "id": "dk-3185993",
+    "name": "Macher MR-57",
+    "brand": "Macher",
+    "category": "controller",
+    "price": 888000,
+    "image": "e12e2680e062b9ab1aea7d4c06fd61dee3fef827_1786388702.jpg",
+    "rating": {
+      "score": 4.0,
+      "count": 799
+    },
+    "wireless": false,
+    "weight": 220,
+    "summary": "Wired controller with vibration. The cheapest way to start playing with a controller.",
+    "specs": {
+      "connection": "Wired, USB",
+      "vibration": "Yes",
+      "weight": "220 g"
+    }
+  },
+  {
+    "id": "dk-3449424",
+    "name": "Macher MR-58 (2-pack)",
+    "brand": "Macher",
+    "category": "controller",
+    "price": 1649000,
+    "listPrice": 1750000,
+    "image": "7d1c68cab3db85a34cfdd76ba6a23ed6b6998879_1786388704.jpg",
+    "rating": {
+      "score": 4.0,
+      "count": 2347
+    },
+    "wireless": false,
+    "weight": 250,
+    "summary": "Two wired controllers in one box, for playing together on the sofa.",
+    "specs": {
+      "connection": "Wired, USB",
+      "vibration": "Yes",
+      "inBox": "2 controllers",
+      "weight": "250 g"
+    }
+  }
+]

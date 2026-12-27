@@ -1,11 +1,19 @@
 import { useState } from "react"
 import { cn } from "cn"
 import {
+  ArmchairIcon,
+  CableIcon,
+  Disc3Icon,
   GamepadIcon,
+  Gamepad2Icon,
   HeadphonesIcon,
   HeartIcon,
   KeyboardIcon,
+  LaptopIcon,
+  MonitorIcon,
   MouseIcon,
+  PcCaseIcon,
+  SquareMousePointerIcon,
   StarIcon,
   type LucideIcon,
 } from "lucide-react"
@@ -19,6 +27,7 @@ import { fmt, num, t, toman } from "@/lib/i18n"
 import {
   MAX_COMPARE,
   MAX_PER_PRODUCT,
+  photoUrl,
   salePercent,
   type Category,
   type Product,
@@ -30,6 +39,14 @@ export const CATEGORY_ICONS: Record<Category, LucideIcon> = {
   mouse: MouseIcon,
   keyboard: KeyboardIcon,
   controller: GamepadIcon,
+  game: Disc3Icon,
+  console: Gamepad2Icon,
+  monitor: MonitorIcon,
+  laptop: LaptopIcon,
+  pc: PcCaseIcon,
+  chair: ArmchairIcon,
+  mousepad: SquareMousePointerIcon,
+  accessory: CableIcon,
 }
 
 /** The photo from Digikala, or the category symbol if it does not load. */
@@ -58,7 +75,7 @@ export function ProductPhoto({
   }
   return (
     <img
-      src={product.image}
+      src={photoUrl(product)}
       alt={product.name}
       loading="lazy"
       referrerPolicy="no-referrer"
@@ -93,19 +110,22 @@ export function Price({
 }
 
 export function Rating({ product }: { product: Product }) {
+  if (!product.rating) return null
   const { score, count } = product.rating
+  const label = count
+    ? fmt(t.product.ratingFrom, { score, count: num(count) })
+    : fmt(t.product.ratingOnly, { score })
   return (
     <span
       className="flex items-center gap-1 text-xs text-muted-foreground"
-      title={fmt(t.product.ratingFrom, { score, count: num(count) })}
+      title={label}
     >
       <StarIcon className="size-3.5 fill-current text-sale" aria-hidden />
       <span aria-hidden>
-        {score.toFixed(1)} ({num(count)})
+        {score.toFixed(1)}
+        {count ? ` (${num(count)})` : ""}
       </span>
-      <span className="sr-only">
-        {fmt(t.product.ratingFrom, { score, count: num(count) })}
-      </span>
+      <span className="sr-only">{label}</span>
     </span>
   )
 }
@@ -211,6 +231,9 @@ export function ProductCard({
             {product.name}
           </Link>
         </h3>
+        <p className="line-clamp-2 text-xs text-muted-foreground">
+          {product.summary}
+        </p>
         <Rating product={product} />
         <div className="mt-auto pt-1">
           <Price product={product} />

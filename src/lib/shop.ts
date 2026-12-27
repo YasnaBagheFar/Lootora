@@ -14,9 +14,10 @@ export type Product = {
   price: number
   /** The price before the discount, in Toman */
   listPrice?: number
+  /** File name of the photo on Digikala */
   image: string
-  source: string
-  rating: { score: number; count: number }
+  /** Digikala's rating. Category pages do not say how many people rated. */
+  rating?: { score: number; count?: number }
   wireless: boolean
   /** Grams, only if the source lists it */
   weight?: number
@@ -37,6 +38,15 @@ export const SHIPPING_PRICE = 150_000
 export const FREE_SHIPPING_FROM = 5_000_000
 export const CODES: Record<string, number> = { LOOT10: 0.1 }
 export const TIMES = ["14:00 to 16:00", "16:00 to 18:00", "18:00 to 20:00"]
+
+/** The Digikala page of a product. Its number is part of our id. */
+export function sourceUrl(product: Product) {
+  return `https://www.digikala.com/product/${product.id.replace("dk-", "dkp-")}/`
+}
+
+export function photoUrl(product: Product) {
+  return `https://dkstatics-public.digikala.com/digikala-products/${product.image}?x-oss-process=image/resize,m_lfit,h_600,w_600/quality,q_90`
+}
 
 const byId = new Map(PRODUCTS.map((product) => [product.id, product]))
 
@@ -92,29 +102,58 @@ export function sortProducts(products: Product[], sort: SortKey) {
   if (sort === "rating")
     sorted.sort(
       (a, b) =>
-        b.rating.score - a.rating.score || b.rating.count - a.rating.count
+        (b.rating?.score ?? 0) - (a.rating?.score ?? 0) ||
+        (b.rating?.count ?? 0) - (a.rating?.count ?? 0)
     )
   return sorted
 }
 
-/** Every word has to appear in the name, brand, category or specs. */
-export function searchProducts(products: Product[], query: string) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  return products.filter((product) => {
-    const text = [
+const searchText = new Map(
+  PRODUCTS.map((product) => [
+    product.id,
+    [
+      "gaming", // people type it, and everything here is for gaming
       product.name,
       product.brand,
+      product.summary,
       t.categories[product.category],
       t.categoryOne[product.category],
       ...Object.values(product.specs),
     ]
       .join(" ")
-      .toLowerCase()
+      .toLowerCase(),
+  ])
+)
+
+/** Every word has to appear in the name, brand, category, summary or specs. */
+export function searchProducts(products: Product[], query: string) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  return products.filter((product) => {
+    const text = searchText.get(product.id) ?? ""
     return words.every((word) => text.includes(word))
   })
 }
 
 export type Priority = "price" | "rating" | "light" | "wireless"
+
+/** What "Not sure yet" means in the finder: the gear most people start with. */
+const STARTER: Category[] = ["headset", "mouse", "keyboard", "controller"]
+
+/** Price limits in the finder, in million Toman. */
+const DEFAULT_BUDGETS = [2, 5, 10]
+const BUDGETS: Partial<Record<Category, number[]>> = {
+  game: [5, 7, 10],
+  console: [5, 10, 40],
+  chair: [18, 25, 50],
+  monitor: [50, 80, 130],
+  laptop: [300, 400, 500],
+  pc: [100, 150, 250],
+  accessory: [1, 2, 5],
+}
+
+export function budgetsFor(category: Category | "any") {
+  return (category !== "any" && BUDGETS[category]) || DEFAULT_BUDGETS
+}
 
 /** The gear finder: filter by the answers, then sort by what matters. */
 export function pickGear(
@@ -124,7 +163,9 @@ export function pickGear(
 ) {
   const fitting = PRODUCTS.filter(
     (product) =>
-      (category === "any" || product.category === category) &&
+      (category === "any"
+        ? STARTER.includes(product.category)
+        : product.category === category) &&
       product.price <= budget &&
       (priority !== "light" || product.weight !== undefined) &&
       (priority !== "wireless" || product.wireless)
