@@ -14,6 +14,8 @@ All user interface work in this project uses [shadcn/ui](https://ui.shadcn.com/)
 - There is no server. The basket, orders, addresses and comments are saved only in the browser (`src/lib/store.ts`), and "Exit" in the profile deletes them.
 - Never ask for a password or a card number. Payment is a demo with a success and a failure path, and the screens say so.
 - Product facts, prices and ratings come from the Digikala page linked in each product. Never invent a spec: leave it out, and the compare page shows "Not listed". Update the "checked on" date when you check them again.
+- `src/data/products.json` is made by `scripts/build_products.py`. Do not edit it by hand: change `src/data/checked.json` or the script. The script only uses facts from the product title, and leaves out gift cards and things that are not for gaming.
+- Read only the public Digikala pages that their robots.txt allows, and do not go around a block.
 - Never write made-up comments or ratings. The only comments shown are the ones people write in the app.
 - Product photos load from Digikala. Do not copy them into the project without permission from the owner.
 - All text is in `src/i18n/en.json`, except products and news in `src/data`. Never write it into components.

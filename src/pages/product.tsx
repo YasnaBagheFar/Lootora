@@ -43,6 +43,7 @@ import {
   PRODUCTS,
   salePercent,
   SPEC_KEYS,
+  sourceUrl,
   type Product,
   type SpecKey,
 } from "@/lib/shop"
@@ -73,11 +74,15 @@ function SpecHelp({ spec }: { spec: SpecKey }) {
 }
 
 function Specs({ product }: { product: Product }) {
+  const keys = SPEC_KEYS.filter((key) => product.specs[key])
   return (
     <section className="flex flex-col gap-2">
       <SectionTitle>{t.product.specs}</SectionTitle>
-      <dl className="divide-y rounded-xl border bg-card">
-        {SPEC_KEYS.filter((key) => product.specs[key]).map((key) => (
+      {!keys.length && (
+        <p className="text-sm text-muted-foreground">{t.product.noSpecs}</p>
+      )}
+      <dl className="divide-y rounded-xl border bg-card empty:hidden">
+        {keys.map((key) => (
           <div
             key={key}
             className="grid min-h-11 grid-cols-2 items-center gap-3 px-4 py-1.5 text-sm"
@@ -93,7 +98,7 @@ function Specs({ product }: { product: Product }) {
       <p className="text-xs text-muted-foreground">
         {t.product.checked}.{" "}
         <a
-          href={product.source}
+          href={sourceUrl(product)}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-foreground"
@@ -124,10 +129,12 @@ export function ProductPage() {
   const comment = comments.find((item) => item.productId === product.id)
   const similar = PRODUCTS.filter(
     (item) => item.category === product.category && item.id !== product.id
-  ).sort(
-    (a, b) =>
-      Math.abs(a.price - product.price) - Math.abs(b.price - product.price)
   )
+    .sort(
+      (a, b) =>
+        Math.abs(a.price - product.price) - Math.abs(b.price - product.price)
+    )
+    .slice(0, 10)
   const sale = salePercent(product)
 
   return (

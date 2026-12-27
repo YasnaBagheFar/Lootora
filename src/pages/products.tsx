@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/input-group"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Toggle } from "@/components/ui/toggle"
-import { fmt, t } from "@/lib/i18n"
+import { fmt, num, t } from "@/lib/i18n"
 import {
   CATEGORIES,
   PRODUCTS,
@@ -22,8 +22,16 @@ import {
   type SortKey,
 } from "@/lib/shop"
 
-const BRANDS = [...new Set(PRODUCTS.map((product) => product.brand))].sort()
-const MILLIONS = [2, 5, 10]
+const MILLIONS = [1, 2, 5, 10, 20, 50, 100, 200, 500]
+const PAGE_SIZE = 24
+
+function brandsIn(category: Category | null) {
+  const brands = PRODUCTS.filter(
+    (product) => !category || product.category === category
+  ).map((product) => product.brand)
+  return [...new Set(brands)].sort((a, b) => a.localeCompare(b))
+}
+
 const SORTS: Record<SortKey, string> = {
   new: t.products.sortNew,
   cheap: t.products.sortCheap,
@@ -39,6 +47,8 @@ export function ProductsPage() {
   const brand = params.get("brand") ?? ""
   const max = Number(params.get("max")) || 0
   const sort = (params.get("sort") ?? "new") as SortKey
+  const shown = Number(params.get("show")) || PAGE_SIZE
+  const brands = brandsIn(category)
   const sale = params.get("sale") === "1"
 
   function set(key: string, value: string) {
@@ -47,6 +57,10 @@ export function ProductsPage() {
         const next = new URLSearchParams(old)
         if (value) next.set(key, value)
         else next.delete(key)
+        // A new filter starts at the top of a new list.
+        if (key !== "show") next.delete("show")
+        // The old brand may not exist in the new category.
+        if (key === "category") next.delete("brand")
         return next
       },
       { replace: true }
@@ -86,7 +100,7 @@ export function ProductsPage() {
         <div
           role="group"
           aria-label={t.products.category}
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1"
+          className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0"
         >
           <Toggle
             className={filterClass}
@@ -126,7 +140,7 @@ export function ProductsPage() {
               <NativeSelectOption value="">
                 {t.products.allBrands}
               </NativeSelectOption>
-              {BRANDS.map((item) => (
+              {brands.map((item) => (
                 <NativeSelectOption key={item}>{item}</NativeSelectOption>
               ))}
             </NativeSelect>
@@ -178,10 +192,26 @@ export function ProductsPage() {
         {q && `${fmt(t.products.resultsFor, { q })}: `}
         {results.length === 1
           ? t.products.result
-          : fmt(t.products.results, { n: results.length })}
+          : fmt(t.products.results, { n: num(results.length) })}
       </p>
       {results.length ? (
-        <ProductGrid products={results} />
+        <>
+          <ProductGrid products={results.slice(0, shown)} />
+          {results.length > shown && (
+            <div className="flex flex-col items-center gap-2">
+              <p className="text-sm text-muted-foreground">
+                {fmt(t.products.shown, { n: shown, all: num(results.length) })}
+              </p>
+              <Button
+                variant="secondary"
+                className="h-11 w-full sm:w-60"
+                onClick={() => set("show", String(shown + PAGE_SIZE))}
+              >
+                {t.products.more}
+              </Button>
+            </div>
+          )}
+        </>
       ) : (
         <Nothing
           icon={SearchIcon}

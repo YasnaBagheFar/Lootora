@@ -141,9 +141,9 @@ function useSuggestions() {
     const index = interest.indexOf(category)
     return index < 0 ? interest.length : index
   }
-  return PRODUCTS.filter((product) => !product.isNew).sort(
-    (a, b) => rank(a.category) - rank(b.category)
-  )
+  return PRODUCTS.filter((product) => !product.isNew)
+    .sort((a, b) => rank(a.category) - rank(b.category))
+    .slice(0, 10)
 }
 
 const HELP = [
